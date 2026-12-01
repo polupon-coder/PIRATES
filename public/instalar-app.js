@@ -20,14 +20,14 @@
 
   var aviso = null, boton = null;
   var ios = /iphone|ipad|ipod/i.test(n.userAgent) || (n.platform === 'MacIntel' && n.maxTouchPoints > 1);
-  var estilo = 'position:fixed;z-index:2147483000;left:50%;transform:translateX(-50%);font:600 14px system-ui,sans-serif;color:#f6e7c1;background:linear-gradient(180deg,#2f3861,#18223c);border:2px solid #f0b545;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.45);';
+  var estilo = 'position:fixed;z-index:2147483000;right:calc(env(safe-area-inset-right,0px) + 8px);font:500 11px system-ui,sans-serif;color:#f6e7c1;background:rgba(24,34,60,.72);border:1px solid rgba(240,181,69,.55);border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);';
 
   function mostrar() {
     if (boton || app) return;
     boton = d.createElement('button');
     boton.type = 'button';
-    boton.setAttribute('style', estilo + 'top:calc(env(safe-area-inset-top,0px) + 8px);padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:6px;');
-    boton.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f0b545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>' + (en ? 'Install app' : 'Instalar app');
+    boton.setAttribute('style', estilo + 'bottom:calc(env(safe-area-inset-bottom,0px) + 6px);padding:2px 8px;cursor:pointer;display:flex;align-items:center;gap:5px;opacity:.85;');
+    boton.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f0b545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>' + (en ? 'Install app' : 'Instalar app');
     boton.addEventListener('click', function (e) {
       e.stopPropagation();
       if (aviso) { aviso.prompt(); aviso.userChoice.finally(function () { aviso = null; quitar(); }); }
@@ -40,7 +40,7 @@
   function quitar() { if (boton) { boton.remove(); boton = null; } }
   function iosAyuda() {
     var c = d.createElement('div');
-    c.setAttribute('style', estilo + 'top:calc(env(safe-area-inset-top,0px) + 50px);padding:10px 14px;display:flex;align-items:center;gap:10px;white-space:nowrap;');
+    c.setAttribute('style', estilo + 'bottom:calc(env(safe-area-inset-bottom,0px) + 34px);padding:8px 12px;display:flex;align-items:center;gap:10px;white-space:nowrap;');
     c.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f0b545" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>' +
       '<span>→</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f0b545" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>' +
       '<span>' + (en ? 'Add to Home Screen' : 'Añadir a pantalla de inicio') + '</span>';
